@@ -46,50 +46,111 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/welcome', builder: (_, __) => const WelcomeScreen()),
       GoRoute(path: '/signup', builder: (_, __) => const SignUpScreen()),
       GoRoute(path: '/signin', builder: (_, __) => const SignInScreen()),
-      GoRoute(path: '/forgot', builder: (_, __) => const ForgotPasswordScreen()),
+      GoRoute(
+          path: '/forgot', builder: (_, __) => const ForgotPasswordScreen()),
       GoRoute(
         path: '/otp',
         builder: (_, s) {
           final extra = s.extra as Map<String, dynamic>;
-          return OtpScreen(email: extra['email'], recovery: extra['recovery'] ?? false);
+          return OtpScreen(
+              email: extra['email'], recovery: extra['recovery'] ?? false);
         },
       ),
-      GoRoute(path: '/set-password', builder: (_, __) => const SetPasswordScreen()),
-      GoRoute(path: '/profile-setup', builder: (_, __) => const ProfileSetupScreen()),
-      GoRoute(path: '/result/:kind', builder: (_, s) => ResultScreen.fromKind(s.pathParameters['kind']!)),
+      GoRoute(
+          path: '/set-password', builder: (_, __) => const SetPasswordScreen()),
+      GoRoute(
+          path: '/profile-setup',
+          builder: (_, __) => const ProfileSetupScreen()),
+      GoRoute(
+          path: '/result/:kind',
+          builder: (_, s) => ResultScreen.fromKind(s.pathParameters['kind']!)),
 
       // Bottom-nav shell: 3 tabs (the profile is opened from the avatar at the top-left)
       ShellRoute(
         navigatorKey: _shellKey,
-        builder: (_, state, child) => MainShell(location: state.uri.path, child: child),
+        builder: (_, state, child) =>
+            MainShell(location: state.uri.path, child: child),
         routes: [
-          GoRoute(path: '/home', builder: (_, __) => const HomeScreen()),
-          GoRoute(path: '/dashboard', builder: (_, __) => const MyApplicationsScreen()),
-          GoRoute(path: '/r/dashboard', builder: (_, __) => const RecruiterDashboardScreen()),
-          GoRoute(path: '/r/jobs', builder: (_, __) => const AllJobsScreen()),
-          GoRoute(path: '/chats', builder: (_, __) => const ChatsScreen()),
+          GoRoute(
+              path: '/home',
+              pageBuilder: (_, s) => tabPage(s, const HomeScreen())),
+          GoRoute(
+              path: '/dashboard',
+              pageBuilder: (_, s) => tabPage(s, const MyApplicationsScreen())),
+          GoRoute(
+              path: '/r/dashboard',
+              pageBuilder: (_, s) =>
+                  tabPage(s, const RecruiterDashboardScreen())),
+          GoRoute(
+              path: '/r/jobs',
+              pageBuilder: (_, s) => tabPage(s, const AllJobsScreen())),
+          GoRoute(
+              path: '/chats',
+              pageBuilder: (_, s) => tabPage(s, const ChatsScreen())),
         ],
       ),
 
       // Full-screen routes above the shell
-      GoRoute(path: '/profile', parentNavigatorKey: _rootKey, builder: (_, __) => const ProfileScreen()),
-      GoRoute(path: '/search', parentNavigatorKey: _rootKey, builder: (_, __) => const SearchScreen()),
-      GoRoute(path: '/job/:id', parentNavigatorKey: _rootKey, builder: (_, s) => JobDetailScreen(jobId: s.pathParameters['id']!)),
-      GoRoute(path: '/job/:id/apply', parentNavigatorKey: _rootKey, builder: (_, s) => ApplyScreen(jobId: s.pathParameters['id']!)),
-      GoRoute(path: '/notifications', parentNavigatorKey: _rootKey, builder: (_, __) => const NotificationsScreen()),
+      GoRoute(
+          path: '/profile',
+          parentNavigatorKey: _rootKey,
+          builder: (_, __) => const ProfileScreen()),
+      GoRoute(
+          path: '/search',
+          parentNavigatorKey: _rootKey,
+          builder: (_, __) => const SearchScreen()),
+      GoRoute(
+          path: '/job/:id',
+          parentNavigatorKey: _rootKey,
+          builder: (_, s) => JobDetailScreen(jobId: s.pathParameters['id']!)),
+      GoRoute(
+          path: '/job/:id/apply',
+          parentNavigatorKey: _rootKey,
+          builder: (_, s) => ApplyScreen(jobId: s.pathParameters['id']!)),
+      GoRoute(
+          path: '/notifications',
+          parentNavigatorKey: _rootKey,
+          builder: (_, __) => const NotificationsScreen()),
       GoRoute(
         path: '/chat/:id',
         parentNavigatorKey: _rootKey,
-        builder: (_, s) => ChatRoomScreen(conversationId: s.pathParameters['id']!, args: s.extra is ChatArgs ? s.extra as ChatArgs : null),
+        builder: (_, s) => ChatRoomScreen(
+            conversationId: s.pathParameters['id']!,
+            args: s.extra is ChatArgs ? s.extra as ChatArgs : null),
       ),
-      GoRoute(path: '/settings/profile', parentNavigatorKey: _rootKey, builder: (_, __) => const ProfileSettingScreen()),
-      GoRoute(path: '/settings/location', parentNavigatorKey: _rootKey, builder: (_, __) => const LocationScreen()),
-      GoRoute(path: '/settings/notifications', parentNavigatorKey: _rootKey, builder: (_, __) => const NotificationSettingsScreen()),
-      GoRoute(path: '/privacy', parentNavigatorKey: _rootKey, builder: (_, __) => const PrivacyScreen()),
-      GoRoute(path: '/help', parentNavigatorKey: _rootKey, builder: (_, __) => const HelpScreen()),
-      GoRoute(path: '/r/add-job', parentNavigatorKey: _rootKey, builder: (_, __) => const AddJobScreen()),
-      GoRoute(path: '/r/job/:id', parentNavigatorKey: _rootKey, builder: (_, s) => RecruiterJobDetailScreen(job: s.extra as Job)),
-      GoRoute(path: '/r/applicant', parentNavigatorKey: _rootKey, builder: (_, s) => ApplicantDetailScreen(applicant: s.extra as Applicant)),
+      GoRoute(
+          path: '/settings/profile',
+          parentNavigatorKey: _rootKey,
+          builder: (_, __) => const ProfileSettingScreen()),
+      GoRoute(
+          path: '/settings/location',
+          parentNavigatorKey: _rootKey,
+          builder: (_, __) => const LocationScreen()),
+      GoRoute(
+          path: '/settings/notifications',
+          parentNavigatorKey: _rootKey,
+          builder: (_, __) => const NotificationSettingsScreen()),
+      GoRoute(
+          path: '/privacy',
+          parentNavigatorKey: _rootKey,
+          builder: (_, __) => const PrivacyScreen()),
+      GoRoute(
+          path: '/help',
+          parentNavigatorKey: _rootKey,
+          builder: (_, __) => const HelpScreen()),
+      GoRoute(
+          path: '/r/add-job',
+          parentNavigatorKey: _rootKey,
+          builder: (_, __) => const AddJobScreen()),
+      GoRoute(
+          path: '/r/job/:id',
+          parentNavigatorKey: _rootKey,
+          builder: (_, s) => RecruiterJobDetailScreen(job: s.extra as Job)),
+      GoRoute(
+          path: '/r/applicant',
+          parentNavigatorKey: _rootKey,
+          builder: (_, s) =>
+              ApplicantDetailScreen(applicant: s.extra as Applicant)),
     ],
   );
 });
